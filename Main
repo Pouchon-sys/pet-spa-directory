@@ -1,0 +1,567 @@
+import { useState } from "react";
+
+const amazonProducts = [
+  {
+    id: 1,
+    name: "FURminator Deshedding Tool",
+    price: "$34.99",
+    rating: "4.8 ⭐",
+    img: "🪮",
+    tag: "Best Seller",
+    link: "https://www.amazon.com",
+  },
+  {
+    id: 2,
+    name: "Luxury Dog Spa Shampoo",
+    price: "$22.99",
+    rating: "4.7 ⭐",
+    img: "🛁",
+    tag: "Top Rated",
+    link: "https://www.amazon.com",
+  },
+  {
+    id: 3,
+    name: "Pet Nail Grinder Pro",
+    price: "$29.95",
+    rating: "4.6 ⭐",
+    img: "✂️",
+    tag: "Editor's Pick",
+    link: "https://www.amazon.com",
+  },
+  {
+    id: 4,
+    name: "Aromatherapy Pet Spray",
+    price: "$18.50",
+    rating: "4.9 ⭐",
+    img: "🌿",
+    tag: "Deal",
+    link: "https://www.amazon.com",
+  },
+];
+
+const spaListings = [
+  {
+    id: 1,
+    name: "Pawfect Bliss Spa",
+    type: "Pet Spa",
+    address: "123 Maple Ave, Los Angeles, CA",
+    phone: "(310) 555-0192",
+    services: ["Bath & Blow Dry", "Nail Trim", "Teeth Cleaning"],
+    price: "From $45",
+    rating: 4.9,
+    reviews: 128,
+    img: "🐩",
+  },
+  {
+    id: 2,
+    name: "The Grooming Lounge",
+    type: "Pet Spa",
+    address: "456 Oak St, Miami, FL",
+    phone: "(305) 555-0148",
+    services: ["Full Groom", "De-shedding", "Flea Treatment"],
+    price: "From $55",
+    rating: 4.7,
+    reviews: 94,
+    img: "🐾",
+  },
+  {
+    id: 3,
+    name: "Happy Tails Pet Store",
+    type: "Pet Store",
+    address: "789 Pine Rd, New York, NY",
+    phone: "(212) 555-0173",
+    services: ["Grooming", "Pet Supplies", "Accessories"],
+    price: "From $30",
+    rating: 4.8,
+    reviews: 210,
+    img: "🏪",
+  },
+  {
+    id: 4,
+    name: "Zen Paws Wellness",
+    type: "Pet Spa",
+    address: "321 Cedar Blvd, Chicago, IL",
+    phone: "(312) 555-0165",
+    services: ["Aromatherapy Bath", "Massage", "Nail Art"],
+    price: "From $65",
+    rating: 5.0,
+    reviews: 76,
+    img: "🧖",
+  },
+];
+
+export default function App() {
+  const [email, setEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const [search, setSearch] = useState("");
+  const [filter, setFilter] = useState("All");
+
+  const handleSubscribe = () => {
+    if (email.includes("@")) {
+      setSubscribed(true);
+      setEmail("");
+    }
+  };
+
+  const filtered = spaListings.filter((s) => {
+    const matchType = filter === "All" || s.type === filter;
+    const matchSearch =
+      s.name.toLowerCase().includes(search.toLowerCase()) ||
+      s.address.toLowerCase().includes(search.toLowerCase());
+    return matchType && matchSearch;
+  });
+
+  return (
+    <div style={{ fontFamily: "'Georgia', serif", background: "#fdf6ee", minHeight: "100vh", color: "#2c2c2c" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'DM Sans', sans-serif; }
+        .hero {
+          background: linear-gradient(135deg, #1a3a2a 0%, #2d5a3d 60%, #4a7c59 100%);
+          padding: 60px 20px 50px;
+          text-align: center;
+          position: relative;
+          overflow: hidden;
+        }
+        .hero::before {
+          content: '';
+          position: absolute;
+          top: -50%; left: -50%;
+          width: 200%; height: 200%;
+          background: radial-gradient(ellipse at center, rgba(212,175,55,0.08) 0%, transparent 70%);
+          pointer-events: none;
+        }
+        .hero-title {
+          font-family: 'Playfair Display', serif;
+          font-size: clamp(2.2rem, 6vw, 4rem);
+          font-weight: 900;
+          color: #fff;
+          letter-spacing: -1px;
+          line-height: 1.1;
+          margin-bottom: 10px;
+        }
+        .hero-title span { color: #d4af37; }
+        .hero-sub {
+          font-family: 'DM Sans', sans-serif;
+          color: rgba(255,255,255,0.75);
+          font-size: 1.05rem;
+          margin-bottom: 30px;
+          font-weight: 300;
+        }
+        .search-bar {
+          display: flex;
+          max-width: 560px;
+          margin: 0 auto;
+          border-radius: 50px;
+          overflow: hidden;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.25);
+        }
+        .search-bar input {
+          flex: 1;
+          padding: 16px 22px;
+          border: none;
+          outline: none;
+          font-size: 1rem;
+          font-family: 'DM Sans', sans-serif;
+          background: #fff;
+          color: #2c2c2c;
+        }
+        .search-bar button {
+          background: #d4af37;
+          color: #1a3a2a;
+          border: none;
+          padding: 16px 28px;
+          font-weight: 700;
+          font-size: 0.95rem;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: background 0.2s;
+        }
+        .search-bar button:hover { background: #c9a227; }
+        .section-label {
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.72rem;
+          font-weight: 500;
+          letter-spacing: 3px;
+          text-transform: uppercase;
+          color: #d4af37;
+          margin-bottom: 8px;
+        }
+        .section-title {
+          font-family: 'Playfair Display', serif;
+          font-size: clamp(1.6rem, 4vw, 2.4rem);
+          font-weight: 700;
+          color: #1a3a2a;
+          margin-bottom: 6px;
+        }
+        .amazon-section {
+          background: #fff;
+          padding: 48px 20px;
+          border-bottom: 1px solid #f0e8db;
+        }
+        .amazon-header { text-align: center; margin-bottom: 32px; }
+        .amazon-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 20px;
+          max-width: 960px;
+          margin: 0 auto;
+        }
+        .product-card {
+          background: #fdf6ee;
+          border-radius: 16px;
+          padding: 24px 20px;
+          text-align: center;
+          border: 1px solid #f0e8db;
+          cursor: pointer;
+          transition: transform 0.2s, box-shadow 0.2s;
+          position: relative;
+        }
+        .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(26,58,42,0.12); }
+        .product-tag {
+          position: absolute;
+          top: 12px; right: 12px;
+          background: #d4af37;
+          color: #1a3a2a;
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 1px;
+          text-transform: uppercase;
+          padding: 3px 9px;
+          border-radius: 20px;
+        }
+        .product-emoji { font-size: 2.8rem; margin-bottom: 12px; }
+        .product-name { font-family: 'DM Sans', sans-serif; font-weight: 500; font-size: 0.95rem; color: #2c2c2c; margin-bottom: 8px; }
+        .product-rating { font-size: 0.8rem; color: #888; margin-bottom: 8px; }
+        .product-price { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; color: #1a3a2a; margin-bottom: 14px; }
+        .btn-amazon {
+          background: #FF9900;
+          color: #fff;
+          border: none;
+          padding: 10px 20px;
+          border-radius: 25px;
+          font-size: 0.82rem;
+          font-weight: 700;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: background 0.2s;
+          width: 100%;
+        }
+        .btn-amazon:hover { background: #e68900; }
+        .deal-section {
+          background: linear-gradient(135deg, #1a3a2a, #2d5a3d);
+          padding: 52px 20px;
+          text-align: center;
+        }
+        .deal-box { max-width: 520px; margin: 0 auto; }
+        .deal-title {
+          font-family: 'Playfair Display', serif;
+          font-size: clamp(1.5rem, 4vw, 2.2rem);
+          color: #fff;
+          font-weight: 700;
+          margin-bottom: 10px;
+        }
+        .deal-title span { color: #d4af37; }
+        .deal-sub {
+          color: rgba(255,255,255,0.7);
+          font-size: 0.95rem;
+          margin-bottom: 28px;
+          font-family: 'DM Sans', sans-serif;
+        }
+        .deal-form {
+          display: flex;
+          border-radius: 50px;
+          overflow: hidden;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .deal-form input {
+          flex: 1;
+          padding: 15px 22px;
+          border: none;
+          outline: none;
+          font-size: 0.95rem;
+          font-family: 'DM Sans', sans-serif;
+          background: #fff;
+        }
+        .deal-form button {
+          background: #d4af37;
+          color: #1a3a2a;
+          border: none;
+          padding: 15px 26px;
+          font-weight: 700;
+          font-size: 0.9rem;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          white-space: nowrap;
+          transition: background 0.2s;
+        }
+        .deal-form button:hover { background: #c9a227; }
+        .success-msg {
+          color: #d4af37;
+          font-family: 'Playfair Display', serif;
+          font-size: 1.1rem;
+          padding: 16px;
+        }
+        .directory-section {
+          padding: 52px 20px;
+          max-width: 1000px;
+          margin: 0 auto;
+        }
+        .dir-header {
+          display: flex;
+          align-items: flex-end;
+          justify-content: space-between;
+          margin-bottom: 28px;
+          flex-wrap: wrap;
+          gap: 16px;
+        }
+        .filter-tabs { display: flex; gap: 8px; }
+        .tab {
+          padding: 8px 20px;
+          border-radius: 25px;
+          border: 1.5px solid #d4af37;
+          background: transparent;
+          color: #1a3a2a;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.85rem;
+          font-weight: 500;
+          cursor: pointer;
+          transition: all 0.2s;
+        }
+        .tab.active, .tab:hover { background: #1a3a2a; color: #d4af37; border-color: #1a3a2a; }
+        .listing-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+          gap: 22px;
+        }
+        .listing-card {
+          background: #fff;
+          border-radius: 18px;
+          padding: 26px;
+          border: 1px solid #f0e8db;
+          transition: transform 0.2s, box-shadow 0.2s;
+          cursor: pointer;
+        }
+        .listing-card:hover { transform: translateY(-3px); box-shadow: 0 10px 28px rgba(26,58,42,0.1); }
+        .listing-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+        .listing-emoji { font-size: 2.2rem; }
+        .listing-name { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: #1a3a2a; }
+        .listing-type {
+          display: inline-block;
+          font-size: 0.65rem;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          padding: 3px 10px;
+          border-radius: 20px;
+          background: #eaf4ee;
+          color: #2d5a3d;
+          margin-top: 3px;
+        }
+        .listing-info { font-family: 'DM Sans', sans-serif; font-size: 0.85rem; color: #666; line-height: 1.7; margin-bottom: 12px; }
+        .listing-services { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+        .service-chip {
+          background: #fdf6ee;
+          border: 1px solid #f0e8db;
+          color: #2c2c2c;
+          font-size: 0.72rem;
+          padding: 4px 10px;
+          border-radius: 15px;
+          font-family: 'DM Sans', sans-serif;
+        }
+        .listing-footer { display: flex; align-items: center; justify-content: space-between; }
+        .listing-rating { font-size: 0.85rem; color: #888; font-family: 'DM Sans', sans-serif; }
+        .listing-price { font-family: 'Playfair Display', serif; font-weight: 700; color: #1a3a2a; font-size: 1rem; }
+        .btn-view {
+          background: #1a3a2a;
+          color: #d4af37;
+          border: none;
+          padding: 9px 18px;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          font-weight: 700;
+          cursor: pointer;
+          font-family: 'DM Sans', sans-serif;
+          transition: background 0.2s;
+          margin-top: 14px;
+          width: 100%;
+        }
+        .btn-view:hover { background: #2d5a3d; }
+        footer {
+          background: #1a3a2a;
+          color: rgba(255,255,255,0.6);
+          text-align: center;
+          padding: 28px 20px;
+          font-family: 'DM Sans', sans-serif;
+          font-size: 0.82rem;
+        }
+        footer span { color: #d4af37; }
+      `}</style>
+
+      {/* HERO */}
+      <div className="hero">
+        <p className="section-label">🐾 The #1 Pet Directory</p>
+        <h1 className="hero-title">Find the Best <span>Pet Spas</span><br />& Stores Near You</h1>
+        <p className="hero-sub">Discover top-rated pet spas, groomers & stores in your city</p>
+        <div className="search-bar">
+          <input
+            placeholder="Search by city, zip code, or business name..."
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+          <button>Search</button>
+        </div>
+      </div>
+
+      {/* AMAZON PRODUCTS */}
+      <div className="amazon-section">
+        <div className="amazon-header">
+          <p className="section-label">🛒 Sponsored Products</p>
+          <h2 className="section-title">Top Pet Products on Amazon</h2>
+          <p style={{ fontFamily: "'DM Sans', sans-serif", color: "#888", fontSize: "0.9rem" }}>
+            Hand-picked deals for your furry friend
+          </p>
+        </div>
+        <div className="amazon-grid">
+          {amazonProducts.map((p) => (
+            <div className="product-card" key={p.id} onClick={() => window.open(p.link, "_blank")}>
+              <span className="product-tag">{p.tag}</span>
+              <div className="product-emoji">{p.img}</div>
+              <div className="product-name">{p.name}</div>
+              <div className="product-rating">{p.rating}</div>
+              <div className="product-price">{p.price}</div>
+              <button className="btn-amazon">View on Amazon →</button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* DEAL OF THE MONTH */}
+      <div className="deal-section">
+        <div className="deal-box">
+          <p className="section-label" style={{ color: "#d4af37" }}>✉️ Free Newsletter</p>
+          <h2 className="deal-title">🐶 <span>Deal of the Month</span></h2>
+          <p className="deal-sub">
+            Sign up and get exclusive pet spa discounts, product deals & more — delivered straight to your inbox
+          </p>
+          {subscribed ? (
+            <p className="success-msg">🎉 You're in! Welcome to the pack.</p>
+          ) : (
+            <div className="deal-form">
+              <input
+                placeholder="Enter your email address..."
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                type="email"
+              />
+              <button onClick={handleSubscribe}>Sign Me Up</button>
+            </div>
+          )}
+          <p style={{ color: "rgba(255,255,255,0.4)", fontSize: "0.75rem", marginTop: "14px", fontFamily: "'DM Sans', sans-serif" }}>
+            No spam. Unsubscribe anytime. 🐾
+          </p>
+        </div>
+      </div>
+
+      {/* DIRECTORY */}
+      <div className="directory-section">
+        <div className="dir-header">
+          <div>
+            <p className="section-label">📍 Directory</p>
+            <h2 className="section-title">Pet Spas & Stores</h2>
+          </div>
+          <div className="filter-tabs">
+            {["All", "Pet Spa", "Pet Store"].map((f) => (
+              <button key={f} className={`tab ${filter === f ? "active" : ""}`} onClick={() => setFilter(f)}>
+                {f}
+              </button>
+            ))}
+          </div>
+        </div>
+        <div className="listing-grid">
+          {filtered.map((s) => (
+            <div className="listing-card" key={s.id}>
+              <div className="listing-top">
+                <div className="listing-emoji">{s.img}</div>
+                <div>
+                  <div className="listing-name">{s.name}</div>
+                  <span className="listing-type">{s.type}</span>
+                </div>
+              </div>
+              <div className="listing-info">
+                📍 {s.address}<br />
+                📞 {s.phone}
+              </div>
+              <div className="listing-services">
+                {s.services.map((sv) => (
+                  <span className="service-chip" key={sv}>{sv}</span>
+                ))}
+              </div>
+              <div className="listing-footer">
+                <div className="listing-rating">⭐ {s.rating} ({s.reviews} reviews)</div>
+                <div className="listing-price">{s.price}</div>
+              </div>
+              <button className="btn-view">View Details →</button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* FOOTER */}
+      <footer>
+        <p>© 2026 <span>PetSpaDirectory</span> — All rights reserved</p>
+        <p style={{ marginTop: "6px" }}>Amazon links are affiliate links. <span>We may earn a commission.</span></p>
+      </footer>
+    </div>
+  );
+}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Pet Spa Directory</title>
+    <meta name="description" content="Find the best pet spas and pet stores near you. Exclusive deals, top ratings, and Amazon pet products." />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import App from './App.jsx'
+
+ReactDOM.createRoot(document.getElementById('root')).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>,
+)
+
+{
+  "name": "pet-spa-directory",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.0.0",
+    "vite": "^4.4.0"
+  }
+}
+
+import { defineConfig } from 'vite'
+import react from '@vitejs/plugin-react'
+
+export default defineConfig({
+  plugins: [react()],
+})
